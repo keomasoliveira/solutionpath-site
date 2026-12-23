@@ -225,7 +225,7 @@
 
   // quem somos: as pastas sobem da gaveta; as frases são riscadas quando aparecem
   if (!calmo && $('.arquivo')) {
-    gsap.timeline({ delay: .3 }).fromTo('.pastas li', { y: i => 90 * (6 - i) }, { y: 0, duration: .95, ease: 'power3.out', stagger: .07, clearProps: 'transform' })
+    gsap.timeline({ delay: .3 }).fromTo('.pastas li', { y: i => 90 * (7 - i) }, { y: 0, duration: .95, ease: 'power3.out', stagger: .07, clearProps: 'transform' })
       .fromTo('.pastas em', { opacity: 0, scale: 1.7 }, { opacity: 1, scale: 1, duration: .28, ease: 'power3.in' }, '+=.1');
     $$('.ouvir li').forEach(li => gsap.fromTo(li.querySelector('q'), { '--risco': '0%' }, { '--risco': '100%', duration: .7, ease: 'power2.inOut', scrollTrigger: { trigger: li, start: 'top 62%', once: true } }));
   }
