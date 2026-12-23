@@ -37,8 +37,8 @@
     if ($('#consultoria')) {
       const PASSO = 2.1, C = [295, 275];
       const aneis = [
-        { pino: $('.p1'), raio: 215, de: -90, larg: [130, 160, 160, 138] },
-        { pino: $('.p2'), raio: 142, de: -45, larg: [156, 160, 164, 200] },
+        { pino: $('.pino.p1'), raio: 215, de: -90, larg: [130, 160, 160, 138] },
+        { pino: $('.pino.p2'), raio: 142, de: -45, larg: [156, 160, 164, 200] },
       ];
       const ciclo = gsap.timeline({ paused: true, repeat: -1 });
       aneis.forEach(({ pino, raio, de, larg }) => {
