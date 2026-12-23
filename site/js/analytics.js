@@ -55,6 +55,11 @@
     var p = document.createElement('p');
     p.style.cssText = 'margin:0 0 12px';
     p.textContent = 'Usamos cookies do Google Analytics para saber como o site é usado e melhorá-lo. Eles só são ativados se você aceitar.';
+    var mais = document.createElement('a');
+    mais.href = '/politica-de-privacidade/';
+    mais.textContent = ' Política de privacidade';
+    mais.style.cssText = 'color:#8fb4ff;text-decoration:underline';
+    p.appendChild(mais);
     var linha = document.createElement('div');
     linha.style.cssText = 'display:flex;gap:10px';
     linha.appendChild(botao('Aceitar', 'sim', '#1668fe'));
