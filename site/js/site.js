@@ -10,7 +10,7 @@
   const campo = $('#problema'), envio = $('#enviar');
   const montar = () => {
     const t = campo.value.trim();
-    envio.href = `https://wa.me/${ZAP}?text=${encodeURIComponent(t ? `Olá! O que sempre volta na minha empresa: ${t}` : 'Olá! Quero falar sobre um problema que sempre volta na minha empresa.')}`;
+    envio.href = `https://wa.me/${ZAP}?text=${encodeURIComponent(t ? `Olá! Preciso fazer funcionar: ${t}` : 'Olá! Quero conversar sobre um projeto.')}`;
   };
   if (campo) { try { campo.value = sessionStorage.getItem('problema') || ''; } catch {}
   campo.addEventListener('input', () => { montar(); try { sessionStorage.setItem('problema', campo.value); } catch {} });

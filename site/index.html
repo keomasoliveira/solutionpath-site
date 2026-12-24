@@ -85,9 +85,10 @@ section{position:relative}
 <section class="abertura" id="inicio">
   <img class="fundo" src="img/parede-de-chamados.webp" alt="" width="1600" height="900" fetchpriority="low">
   <div>
-    <h1><span>Pare de resolver</span> <span>a mesma coisa.</span> <span class="sub">Sistemas, sites e suporte para empresas em Campinas</span></h1>
-    <p>Sistemas, automação, sites, suporte e consultoria para empresas em Campinas e em todo o Brasil. A gente faz, ou prepara o seu time para fazer.</p>
-    <a class="bt" href="https://wa.me/5519988330968?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20SolutionPath.">Chamar no WhatsApp</a>
+    <h1><span>Pare de resolver</span> <span>a mesma coisa.</span> <span class="sub">ERP, sistemas próprios e integrações para empresas em Campinas</span></h1>
+    <p>Ajudamos varejistas e empresas com software próprio a implantar, integrar e evoluir sistemas, junto com o seu time. Também atendemos outros segmentos, em todo o Brasil.</p>
+    <a class="bt" href="https://wa.me/5519988330968?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20SolutionPath.">Conversar sobre um projeto</a>
+    <a class="ver" href="#situacoes">Ver como atuamos</a>
   </div>
 </section>
 
@@ -121,6 +122,15 @@ section{position:relative}
 .lupas{margin-top:10px}.lupas p{display:none}.lupas>div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%}.lupas button{padding:0 4px;font-size:15px}}
 @media(max-width:560px){.indice ul{grid-template-columns:minmax(0,1fr)}}
 </style>
+<section class="situacoes" id="situacoes">
+  <h2>Quando vale chamar a gente</h2>
+  <ul>
+    <li><h3>Vou migrar ou expandir meu ERP</h3><p>Definimos com você o que precisa funcionar no caixa e no estoque antes da virada e fazemos os ajustes combinados.</p><a href="escolha-de-software/">Escolha de software</a></li>
+    <li><h3>Meu sistema próprio está travando uma entrega</h3><p>Entramos junto com o seu time, achamos o que trava e programamos o que for combinado.</p><a href="sistemas/">Sistemas sob medida</a></li>
+    <li><h3>Preciso integrar loja, estoque e faturamento</h3><p>Ligamos os sistemas para a informação ser digitada uma vez só.</p><a href="integracao-e-automacao/">Integração e automação</a></li>
+  </ul>
+</section>
+
 <section class="servicos" id="servicos">
   <div class="indice">
     <h2>O que você precisa?</h2>
@@ -286,13 +296,14 @@ footer .marca{color:#fff}
 @media(max-width:760px){.contato .sp{position:static;display:block;width:min(58vw,240px);margin-bottom:34px}footer{grid-template-columns:repeat(2,minmax(0,1fr))}footer>div{grid-column:1/-1}}
 @media(min-height:640px) and (min-width:821px){.painel:not(.capa){padding-block:32px}.painel:not(.capa) svg,.painel:not(.capa) svg.cena-m{max-height:calc(100vh - 232px);max-height:calc(100svh - 232px)}}
 .abertura h1 span.sub{font-size:clamp(19px,2vw,30px);line-height:1.25;letter-spacing:-.01em;font-weight:800;margin-top:.7em;max-width:24em}
+.abertura .ver{display:inline-block;margin-left:22px;color:#fff;font-weight:700;text-decoration:underline;padding:12px 0}.situacoes{position:relative;z-index:2;background:#f3f6fd;color:#0a1b45;padding:clamp(56px,7vw,100px) var(--lado)}.situacoes h2{font-size:clamp(32px,4.4vw,64px);margin-bottom:34px}.situacoes ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;list-style:none;margin:0;padding:0}.situacoes li{border-top:3px solid #1668fe;padding-top:20px}.situacoes h3{font-size:clamp(22px,2vw,28px);line-height:1.15;margin-bottom:12px}.situacoes p{margin:0 0 12px}.situacoes a{color:#1668fe;font-weight:700}
 </style>
 <section class="contato" id="contato">
   <svg class="sp" viewBox="0 0 325 253" aria-hidden="true"><g fill="#0b56de"><path d="M55 1H148V46H69C57.5 46 49 53.8 49 64C49 74.1 57.7 82.2 70 82.2H119C149.2 82.2 169.1 101 169.1 126V165.8C169.1 192.1 147.4 212 116.2 212H49.5L3.4 168.2L31.5 140L54.2 158.7C62.7 166.1 71.4 170.1 81 170.1H115.5C126.5 170.1 137.8 158.9 137.8 146C137.8 132.6 128.1 122 115.5 122H69C27.8 122 1 95.7 1 64.5C1 54.9 4.2 50.2 8.8 45.9Z"/><path d="M160.5 1H254.3C293.2 1 324.2 32.1 324.2 70.7C324.2 109.3 292.9 140.3 254.3 140.3H214.2V220L160.4 252V208.5L177.5 191V97H256.4C270.8 97 282.5 85.5 282.5 71.4C282.5 57.4 270.8 46 256.4 46H204.4V89.9H179.8C169.1 89.9 160.5 81.3 160.5 70.7Z"/></g></svg>
-  <h2>Conte o que sempre volta na sua empresa.</h2>
+  <h2>O que você precisa fazer funcionar?</h2>
   <div class="falar">
     <label for="problema">Uma frase já basta</label>
-    <textarea id="problema" rows="3" placeholder="Todo mês o fechamento não bate"></textarea>
+    <textarea id="problema" rows="3" placeholder="Vou abrir uma loja e o ERP precisa acompanhar"></textarea>
     <a class="bt" id="enviar" href="https://wa.me/5519988330968">Chamar no WhatsApp</a>
     <p class="num">Ou ligue: <a href="tel:+5519988330968">(19) 98833-0968</a></p>
   </div>
