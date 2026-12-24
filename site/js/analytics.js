@@ -86,12 +86,11 @@
   }, true);
 
   // Link no rodapé para mudar a escolha.
-  var rodape = document.querySelector('footer');
+  var rodape = document.querySelector('footer .fim');
   if (rodape) {
     var link = document.createElement('button');
     link.type = 'button';
     link.textContent = 'Preferências de cookies';
-    link.style.cssText = 'display:block;margin:14px auto 0;background:none;border:0;padding:6px;cursor:pointer;color:inherit;font:inherit;font-size:14px;text-decoration:underline';
     link.addEventListener('click', perguntar);
     rodape.appendChild(link);
   }
