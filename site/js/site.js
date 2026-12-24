@@ -148,25 +148,6 @@
     }
   }
 
-  // integração: a esteira não para, e cada máquina acrescenta uma parte ao pedido
-  if ($('.fabrica') && !calmo) {
-    const trilho = $('#trilho'), total = trilho.getTotalLength(), cargas = $$('.carga').map(g => ({ g, e: [0, 1, 2, 3].map(i => $('.e' + i, g)) }));
-    const portas = $$('.portal .luz'), em = [296, 446 + 267 + 100, 446 + 267 + 306], fim = total + 90, relogio = { t: 0 }, vao = fim / 5;
-    const aviso = $('.aviso'); let mostrou = null;
-    const quadro = () => {
-      let perto = false;
-      cargas.forEach(({ g, e }, i) => {
-        const d = (relogio.t * vao + i * vao) % fim, p = trilho.getPointAtLength(Math.min(d, total));
-        const entra = Math.max(0, Math.min(1, (d - (total - 34)) / 34)); g.setAttribute('transform', `translate(${p.x} ${p.y - 24}) scale(${1 - entra * .25})`); g.style.opacity = d >= total ? 0 : 1 - entra;
-        e[0].style.opacity = d < em[0] ? 1 : 0; e[1].style.opacity = d < em[0] ? 0 : 1; e[2].style.opacity = d < em[1] ? 0 : 1; e[3].style.opacity = d < em[2] ? 0 : 1;
-        if (d > total - 330 && d < total - 10) perto = true;
-      });
-      portas.forEach((l, k) => { const c = Math.min(...cargas.map((_, i) => Math.abs((relogio.t * vao + i * vao) % fim - em[k]))); l.style.opacity = Math.max(0, .3 * (1 - c / 70)); });
-      if (perto !== mostrou) { mostrou = perto; gsap.to(aviso, { opacity: perto ? 1 : 0, y: perto ? 0 : 8, duration: .3, ease: 'power3.out', overwrite: true }); }
-    };
-    const giro = gsap.to(relogio, { t: 5, duration: 21, ease: 'none', repeat: -1, paused: true, onUpdate: quadro });
-    quadro(); emCena('#integracao', () => giro.play(), () => giro.pause());
-  }
 
   // suporte: esvaziar o balde fecha o chamado; consertar o cano resolve
   if ($('.vazamento')) {
