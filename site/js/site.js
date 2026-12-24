@@ -6,6 +6,14 @@
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   gsap.registerPlugin(ScrollTrigger);
 
+  // ---------- menu do celular ----------
+  const menu = $('.topo .menu');
+  if (menu) {
+    menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
+    document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
+  }
+
   // ---------- conversa no WhatsApp ----------
   const campo = $('#problema'), envio = $('#enviar');
   const montar = () => {
