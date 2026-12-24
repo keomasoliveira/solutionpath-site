@@ -2,7 +2,7 @@
 @font-face{font-family:"Red Hat Display Variable";src:url(../fonts/red-hat-display-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
 @font-face{font-family:"Red Hat Text Variable";src:url(../fonts/red-hat-text-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
 :root{color-scheme:dark;--navy:#050d22;--fundo:#0a1b45;--azul:#1668fe;--gelo:#f3f6fd;--nevoa:#b9c9ec;
---sai:cubic-bezier(.23,1,.32,1);--lado:clamp(18px,4.6vw,72px);--t:"Red Hat Display Variable",system-ui,sans-serif}
+--sai:cubic-bezier(.23,1,.32,1);--lado:max(clamp(18px,4.6vw,72px),calc((100vw - 1440px)/2));--t:"Red Hat Display Variable",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--navy);color:#fff;font:400 18px/1.55 "Red Hat Text Variable",system-ui,sans-serif;overflow-x:clip}
@@ -166,6 +166,7 @@ footer .marca{color:#fff}
 .topo .menu a{display:flex;align-items:center;min-height:56px;font:800 21px/1.1 var(--t);text-decoration:none;border-bottom:2px solid rgba(255,255,255,.12)}
 .topo .menu a:last-child{border-bottom:0}}
 .painel .virada{display:block;padding:0;background:none}
+@media(min-width:1700px){.abertura::after{background:linear-gradient(90deg,rgba(5,13,34,.94) 0,rgba(5,13,34,.84) 48%,rgba(5,13,34,0) 80%),linear-gradient(0deg,rgba(5,13,34,.75),rgba(5,13,34,0) 42%)}}
 
 /* páginas internas */
 .interna main{padding-top:64px}
@@ -325,3 +326,4 @@ i.ana{background:#fff;color:#0a1b45}i.caio{background:#0a1b45;color:#fff}i.bia{b
 .bagunca h2{font-size:clamp(42px,5.6vw,86px);line-height:.96}.bagunca>div>p{max-width:27em;margin-top:22px;font-size:clamp(18px,1.55vw,22px);line-height:1.45}.bagunca>div>a{display:inline-block;margin-top:14px;padding:12px 0;font-weight:700;font-size:18px;text-underline-offset:6px}
 @media(max-width:900px){.bagunca{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:380px){.capa h1{font-size:34px}}
+@media(min-width:1700px){.com-foto:not(.texto-direita):not(.capa-sh) picture::after{background:linear-gradient(90deg,rgba(2,3,11,.9) 0,rgba(2,3,11,.8) 46%,rgba(2,3,11,0) 72%)}}
