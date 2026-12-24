@@ -36,7 +36,7 @@
     var b = document.createElement('button');
     b.type = 'button';
     b.textContent = texto;
-    b.style.cssText = 'font:600 15px/1 inherit;font-family:inherit;padding:11px 20px;border-radius:8px;cursor:pointer;color:#fff;border:1px solid #1668fe;background:' + fundo;
+    b.style.cssText = 'font:600 15px/1 inherit;font-family:inherit;padding:9px 18px;border-radius:8px;cursor:pointer;color:#fff;border:1px solid #1668fe;background:' + fundo;
     b.addEventListener('click', function () {
       gravar(valor);
       if (valor === 'sim') ligar(); else desligar();
@@ -51,10 +51,11 @@
     caixa = document.createElement('div');
     caixa.setAttribute('role', 'region');
     caixa.setAttribute('aria-label', 'Aviso de cookies');
-    caixa.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:30;max-width:520px;padding:16px 18px;border-radius:12px;background:#050d22;color:#f3f6fd;border:1px solid #2a3b6b;box-shadow:0 10px 30px rgba(0,0,0,.4);font-size:15px;line-height:1.45;text-align:left';
+    var canto = window.innerWidth >= 821 ? 'right:16px;bottom:16px;width:340px;' : 'left:8px;right:8px;top:70px;';
+    caixa.style.cssText = 'position:fixed;' + canto + 'z-index:30;padding:12px 14px;border-radius:12px;background:#050d22;color:#f3f6fd;border:1px solid #2a3b6b;box-shadow:0 10px 30px rgba(0,0,0,.4);font-size:14px;line-height:1.4;text-align:left';
     var p = document.createElement('p');
-    p.style.cssText = 'margin:0 0 12px';
-    p.textContent = 'Usamos cookies do Google Analytics para saber como o site é usado e melhorá-lo. Eles só são ativados se você aceitar.';
+    p.style.cssText = 'margin:0 0 10px';
+    p.textContent = 'Usamos cookies do Google Analytics para melhorar o site, só se você aceitar.';
     var mais = document.createElement('a');
     mais.href = '/politica-de-privacidade/';
     mais.textContent = ' Política de privacidade';
