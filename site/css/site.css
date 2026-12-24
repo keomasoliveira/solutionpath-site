@@ -108,6 +108,33 @@ footer p{margin-top:10px}footer nav{display:grid;justify-items:start;align-conte
 @media(hover:hover){footer nav a:hover{text-decoration:underline;text-underline-offset:4px}}
 footer .marca{color:#fff}
 @media(max-width:760px){.contato .sp{position:static;display:block;width:min(58vw,240px);margin-bottom:34px}footer{grid-template-columns:repeat(2,minmax(0,1fr))}footer>div{grid-column:1/-1}}
+@media(min-height:640px) and (min-width:821px){.painel:not(.capa){padding-block:32px}.painel:not(.capa) svg,.painel:not(.capa) svg.cena-m{max-height:calc(100vh - 232px);max-height:calc(100svh - 232px)}}
+.abertura h1 span.sub{font-size:clamp(19px,2vw,30px);line-height:1.25;letter-spacing:-.01em;font-weight:800;margin-top:.7em;max-width:24em}
+.abertura{min-height:min(88vh,760px);min-height:min(88svh,760px);padding-bottom:clamp(40px,8vh,96px)}
+.abertura h1 span.sub{font-size:clamp(22px,2.4vw,36px)}
+.abertura p{margin:18px 0 24px}
+.abertura .ver{display:inline-block;margin-left:22px;padding:14px 0;color:#fff;font-weight:700;text-decoration:underline}
+.situacoes,.entregavel{position:relative;z-index:2;padding:clamp(56px,7vw,104px) var(--lado)}
+.situacoes{background:#f3f6fd;color:#0a1b45}
+.situacoes h2,.entregavel h2{font-size:clamp(32px,4.4vw,64px)}
+.situacoes ul{list-style:none;margin:36px 0 0;padding:0}
+.situacoes li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px 48px;border-top:2px solid rgba(10,27,69,.2);padding:28px 0}
+.situacoes h3{font-size:clamp(24px,2.8vw,40px);line-height:1.08}
+.situacoes li p{margin:0 0 10px;max-width:36em}
+.situacoes a{color:#0b54dc;font-weight:800;display:inline-block;padding:6px 0}
+.situacoes .outros{margin:18px 0 0;font-weight:700}
+.entregavel{background:#0a1b45;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px clamp(36px,6vw,96px);align-items:center}
+.entregavel>div p{margin:20px 0 0;max-width:28em;color:#dbe5fb}
+.entregavel figure{margin:0;background:#f3f6fd;color:#0a1b45;border-radius:6px;padding:clamp(20px,3vw,40px)}
+.entregavel figcaption{display:inline-block;background:#0a1b45;color:#fff;border-radius:4px;padding:4px 10px;font-size:14px;font-weight:700}
+.entregavel h3{font-size:clamp(22px,2.2vw,30px);margin:14px 0 6px}
+.entregavel dl{margin:0}
+.entregavel dl div{border-top:2px solid rgba(10,27,69,.16);padding:12px 0}
+.entregavel dt{font-weight:800}
+.entregavel dd{margin:4px 0 0}
+.entregavel figure p{margin:8px 0 0;font-size:15px}
+@media(max-width:820px){.situacoes li,.entregavel{grid-template-columns:minmax(0,1fr)}.abertura .ver{display:table;margin:6px 0 0}}
+@media(max-width:360px){.topo{gap:12px;padding-inline:14px}.topo nav{gap:12px;font-size:14px}.topo .marca{font-size:16px;gap:6px}.abertura .bt{padding-inline:18px;font-size:16px}}
 
 /* páginas internas */
 .interna main{padding-top:64px}

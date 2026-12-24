@@ -51,7 +51,7 @@
     caixa = document.createElement('div');
     caixa.setAttribute('role', 'region');
     caixa.setAttribute('aria-label', 'Aviso de cookies');
-    var canto = window.innerWidth >= 821 ? 'right:16px;bottom:16px;width:340px;' : 'left:8px;right:8px;top:70px;';
+    var canto = window.innerWidth >= 821 ? 'right:16px;bottom:16px;width:340px;' : 'left:8px;right:8px;bottom:8px;';
     caixa.style.cssText = 'position:fixed;' + canto + 'z-index:30;padding:12px 14px;border-radius:12px;background:#050d22;color:#f3f6fd;border:1px solid #2a3b6b;box-shadow:0 10px 30px rgba(0,0,0,.4);font-size:14px;line-height:1.4;text-align:left';
     var p = document.createElement('p');
     p.style.cssText = 'margin:0 0 10px';
@@ -68,6 +68,12 @@
     caixa.appendChild(p);
     caixa.appendChild(linha);
     document.body.appendChild(caixa);
+    // No celular fica embaixo; sobe só se for cobrir o botão principal.
+    var botaoPrincipal = document.querySelector('.abertura .bt');
+    if (window.innerWidth < 821 && botaoPrincipal && botaoPrincipal.getBoundingClientRect().bottom > caixa.getBoundingClientRect().top - 8) {
+      caixa.style.top = '70px';
+      caixa.style.bottom = 'auto';
+    }
   }
 
   // Cliques no WhatsApp e no telefone.
