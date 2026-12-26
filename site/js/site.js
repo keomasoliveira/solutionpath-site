@@ -255,13 +255,15 @@
       addEventListener('resize', () => { cena.medir(); cena.desenhar(); });
       return;
     }
-    raiz.classList.add('com-historia');
+    const historia = $('.historia');
+    if (historia) raiz.classList.add('com-historia');
 
     // 1. abertura: as gavetas se abrem sozinhas, em ritmo irregular
     const ordem = [1, 4, 0, 6, 3, 8, 2, 5, 9, 7], espera = [.5, 1.25, 1.6, 2.4, 2.65, 3.3, 3.5, 4.2, 4.5, 5];
     ordem.forEach((g, i) => gsap.to(e.abrir, { [g]: 1, duration: 1.5, delay: espera[i], ease: 'power3.out' }));
 
     // 2. história: três frases, uma cena, tudo no dedo de quem rola
+    if (historia) {
     const passos = $$('.passo');
     gsap.set(passos.slice(1), { autoAlpha: 0, y: 28 });
     const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.historia', start: 'top top', end: 'bottom bottom', scrub: .7 } });
@@ -280,10 +282,11 @@
       .to(e, { fechado: 1, duration: 1.5 }, 'conferir+=.55')
       .to(e, { time: 1, duration: 1.7 }, 'conferir+=.5')
       .to({}, { duration: .7 });
+    }
 
     gsap.to(e, { deriva: 1, ease: 'none', scrollTrigger: { trigger: '.abertura', start: 'top top', end: 'bottom top', scrub: .5 } });
     // a câmera troca de lugar enquanto a cena está coberta pela seção azul
-    ScrollTrigger.create({ trigger: '.historia', start: 'top bottom', onEnter: () => { e.historia = 1; e.deriva = 0; gsap.killTweensOf(e.abrir); e.abrir.fill(1); }, onLeaveBack: () => { e.historia = 0; } });
+    if (historia) ScrollTrigger.create({ trigger: '.historia', start: 'top bottom', onEnter: () => { e.historia = 1; e.deriva = 0; gsap.killTweensOf(e.abrir); e.abrir.fill(1); }, onLeaveBack: () => { e.historia = 0; } });
 
     if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       const mx = gsap.quickTo(e, 'mx', { duration: 1.2, ease: 'power3' }), my = gsap.quickTo(e, 'my', { duration: 1.2, ease: 'power3' });

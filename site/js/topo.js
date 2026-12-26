@@ -1,8 +1,7 @@
-// Dores: cada frase da lista muda a tela do dono da loja, que reage ao problema.
+// Topo: cada problema escolhido muda a tela do dono da loja, que reage ao problema.
 {
   const cena = document.querySelector('svg.dor-c');
   if (cena) {
-    const itens = [...document.querySelectorAll('.dores details')];
     const viva = window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     const q = s => [...cena.querySelectorAll(s)];
     const SAI = 'power3.out', CAI = 'power2.in';
@@ -35,14 +34,31 @@
       gsap.fromTo(q('.dr-b' + n), { scale: .9, transformOrigin: '50% 100%' }, { scale: 1, duration: .24, ease: 'back.out(2)' });
       tl = gsap.timeline({ repeat: -1, repeatDelay: .15, paused: !visivel }); cenas[n](tl);
     };
-    itens.forEach((d, i) => d.addEventListener('toggle', () => { if (!d.open) return; itens.forEach(o => { if (o !== d) o.open = false; }); if (atual !== i + 1) toca(i + 1); }));
-    // no celular a cena fica presa no topo: a frase aberta para logo abaixo dela
-    const caixa = cena.closest('.dr-c');
-    itens.forEach(d => d.querySelector('summary').addEventListener('click', () => setTimeout(() => {
-      if (!d.open || innerWidth > 820 || getComputedStyle(caixa).position !== 'sticky') return;
-      const falta = d.getBoundingClientRect().top - (parseFloat(getComputedStyle(caixa).top) + caixa.offsetHeight);
-      if (falta < 0) scrollBy({ top: falta - 4, behavior: viva ? 'smooth' : 'auto' });
-    }, 60)));
+    // topo: o cliente escolhe o problema e a frequência; a pilha cresce na frente do dono da loja
+    const topo = cena.closest('.tp'), chips = [...topo.querySelectorAll('.tp-chips button')], saida = topo.querySelector('output'), frase = topo.querySelector('.tp-r'), bt = topo.querySelector('.bt'), ano = cena.querySelector('.tp-ano');
+    const folhas = q('.tp-f'); let vezes = 3, dor = chips[0].dataset.t, cheias = 0;
+    const pilha = () => {
+      const alvo = Math.min(folhas.length, vezes * 2), antes = cheias; cheias = alvo;
+      folhas.forEach((f, i) => { if (viva) gsap.killTweensOf(f); if (i >= alvo) f.setAttribute('hidden', ''); else f.removeAttribute('hidden'); });
+      if (!viva) return;
+      const ficam = folhas.slice(0, Math.min(antes, alvo)); if (ficam.length) gsap.set(ficam, { clearProps: 'all' });
+      const novas = folhas.slice(antes, alvo);
+      if (novas.length) gsap.fromTo(novas, { y: -420, rotation: i => (i % 2 ? 24 : -20), transformOrigin: '50% 50%' }, { y: 0, rotation: 0, duration: .36, ease: CAI, stagger: .055 });
+      gsap.fromTo(cena.querySelector('.tp-placa'), { scale: 1.09, transformOrigin: '50% 50%' }, { scale: 1, duration: .28, ease: 'back.out(3)' });
+    };
+    const conta = () => {
+      const total = vezes * 52; saida.textContent = vezes === 10 ? '10+' : vezes; ano.textContent = vezes === 10 ? '+ de 520' : total;
+      frase.textContent = `${vezes === 10 ? 'São mais de 520' : 'São ' + total} vezes por ano. E a causa continua lá.`;
+      topo.querySelector('[data-d="-1"]').disabled = vezes === 1; topo.querySelector('[data-d="1"]').disabled = vezes === 10;
+      bt.href = 'https://wa.me/5519988330968?text=' + encodeURIComponent(`Olá! Vim pelo site. O que trava aqui: ${dor}. Acontece umas ${vezes === 10 ? '10 ou mais' : vezes} ${vezes === 1 ? 'vez' : 'vezes'} por semana. Quero parar com isso.`);
+      pilha();
+    };
+    chips.forEach(c => c.addEventListener('click', () => { chips.forEach(o => o.setAttribute('aria-pressed', o === c)); dor = c.dataset.t; toca(+c.dataset.n); conta(); }));
+    topo.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { vezes = Math.max(1, Math.min(10, vezes + +b.dataset.d)); conta(); }));
+    // perto do botão, a pilha some e ele respira
+    const alivio = on => { if (on === (cena.dataset.a === '1')) return; cena.dataset.a = on ? '1' : '0'; if (!viva) return; tl?.kill(); gsap.set(q(PARTES), { clearProps: 'all' }); if (on) gsap.fromTo(q('.tp-ok'), { scale: .8, transformOrigin: '50% 50%' }, { scale: 1, duration: .28, ease: 'back.out(2)' }); if (on) gsap.fromTo(q('.dr-dono'), { y: 14 }, { y: 0, duration: .4, ease: 'back.out(3)' }); else toca(atual); };
+    bt.addEventListener('pointerenter', () => alivio(true)); bt.addEventListener('pointerleave', () => alivio(false)); bt.addEventListener('focus', () => alivio(true)); bt.addEventListener('blur', () => alivio(false));
+    conta();
     if (viva) new IntersectionObserver(([e]) => { visivel = e.isIntersecting; if (!tl) { if (visivel) toca(atual); } else visivel ? tl.resume() : tl.pause(); }, { threshold: .3 }).observe(cena);
   }
 }
