@@ -24,21 +24,6 @@
   campo.addEventListener('input', () => { montar(); try { sessionStorage.setItem('problema', campo.value); } catch {} });
   montar(); }
 
-  // ---------- o chamado passa pelo time ----------
-  const papeis = $$('.papel'), bilhete = $('#bilhete');
-  if (!calmo && bilhete) {
-    const x = [150, 410, 670, 930];
-    const marcar = i => papeis.forEach((p, k) => p.classList.toggle('ativo', k === i));
-    const tl = gsap.timeline({ paused: true, repeat: -1, defaults: { ease: 'power3.inOut', duration: .9 } });
-    tl.call(marcar, [0]).to({}, { duration: 1 });
-    [1, 2, 3].forEach(i => {
-      tl.to(bilhete, { x: x[i] - x[0] }, '>').to(bilhete, { y: -34, duration: .45, ease: 'power2.out', yoyo: true, repeat: 1 }, '<')
-        .call(marcar, [i], '<.55').to({}, { duration: 1 });
-    });
-    tl.to(bilhete, { opacity: 0, duration: .25, ease: 'power2.out' }).set(bilhete, { x: 0 }).to(bilhete, { opacity: 1, duration: .3, ease: 'power2.out' });
-    ScrollTrigger.create({ trigger: '.time', start: 'top 75%', end: 'bottom 10%', onToggle: s => s.isActive ? tl.play() : tl.pause() });
-  }
-
   // ---------- demonstrações dos serviços ----------
   if (!calmo) {
     // consultoria: os dois ciclos andam juntos e o Hub decide sempre na mesma data
