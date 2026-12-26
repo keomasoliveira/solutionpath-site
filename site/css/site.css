@@ -201,6 +201,8 @@ footer .fim a,footer .fim button{display:inline-flex;align-items:center;min-heig
 .puxa::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(46% 62% at 50% 54%,rgba(22,104,254,.62),rgba(22,104,254,.16) 52%,rgba(5,13,34,0) 78%)}.ima{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
 .puxa h2{font:900 clamp(38px,5.6vw,92px)/1 var(--t);letter-spacing:-.035em}.puxa .bt{min-height:clamp(84px,7.6vw,116px);margin-top:clamp(34px,4.4vw,64px);padding:0 clamp(30px,4.4vw,72px);font:900 clamp(25px,3vw,46px)/1.05 var(--t);letter-spacing:-.03em;box-shadow:0 0 0 1px #7da9ff,0 0 70px rgba(22,104,254,.95)}
 .puxa p{margin:clamp(24px,2.6vw,36px) 0 0;font-size:clamp(17px,1.4vw,21px)}.puxa p a{display:inline-flex;align-items:center;min-height:48px;color:#fff;font-weight:700;text-underline-offset:5px}@media(hover:hover) and (pointer:fine){.puxa .bt:hover{background:#fff;color:#0a1b45}}
+.jn-te{display:grid;gap:9px}.jn-te>div{display:grid;grid-template-columns:5em 1fr 2.4em;gap:12px;align-items:center;font-size:clamp(16px,1.25vw,19px)}.jn-te p{margin:0;height:22px;background:#17306d;border-radius:2px;overflow:hidden}.jn-te p i{height:100%;background:#7da9ff}.jn-te .te3 i{background:#ffc53d}.jn[data-ok="1"] .jn-te i{background:#1668fe}.jn-te em{font-style:normal;font-weight:900;text-align:right}.jn[data-ok="0"] .te3 em{color:#ffc53d}
+footer nav[aria-label="Guias"] ul{grid-template-rows:repeat(5,auto)}
 
 /* páginas internas */
 .interna main{padding-top:64px}
@@ -383,3 +385,6 @@ i.ana{background:#fff;color:#0a1b45}i.caio{background:#0a1b45;color:#fff}i.bia{b
 .oc .painel.capa.capa .bt{background:var(--azul);color:#fff}@media(hover:hover) and (pointer:fine){.oc .painel.capa.capa .bt:hover{background:#fff;color:#0a1b45}}
 .oc :is(.jeito strong,.sinais li,.desafio li){font-family:var(--m);letter-spacing:-.018em}.oc .sinais li{font-size:clamp(18px,1.6vw,24px)}
 @media(max-width:820px){.oc.interna .painel.capa{grid-template-columns:minmax(0,1fr)}.oc.interna main :is(h1){font-size:clamp(31px,9vw,54px)}}
+
+.diag select{display:block;width:100%;min-height:54px;margin-top:8px;padding:0 12px;border:0;border-radius:6px;background:#fff;color:#0a1b45;font:600 17px "Red Hat Text Variable",sans-serif}
+.diag label:nth-of-type(3){grid-column:1/-1}

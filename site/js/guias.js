@@ -27,4 +27,18 @@
     };
     sis.addEventListener('input', ver); pra.addEventListener('input', ver); ver();
   }
+  // guia da lentidão: três respostas apontam por onde começar
+  const quem = document.getElementById('l-quem'), onde = document.getElementById('l-onde'), quando = document.getElementById('l-quando'), res = document.getElementById('l-saida');
+  if (quem) {
+    const ver = () => {
+      const h = quando.value;
+      res.textContent = quem.value === 'um' ? 'Comece pelo lugar, e não pelo sistema: teste o mesmo usuário em outro computador e em outra internet. Se ficar rápido, o problema é do computador ou da rede de lá.'
+        : h === 'mudou' ? `Comece pela mudança: o que foi atualizado, ligado ou configurado naquela semana? Compare o tempo ${onde.value === 'uma' ? 'dessa tela' : 'do sistema'} antes e depois.`
+        : h === 'hora' ? `Comece pelo relógio: veja o que roda nesse horário, como backup, relatório pesado ou importação. ${onde.value === 'uma' ? 'Depois, meça a consulta dessa tela fora do pico.' : 'Mudar o horário deles já é um teste.'}`
+        : onde.value === 'uma' ? `Comece pela consulta dessa tela: ela pode buscar dados demais ou não ter o índice certo no banco.${h === 'aos' ? ' Como piora aos poucos, veja também quanto os dados cresceram.' : ''}`
+        : h === 'aos' ? 'Comece pelos dados: tabelas que só crescem deixam tudo mais lento. Veja também se o disco e a memória estão perto do limite.'
+        : 'Comece medindo o servidor e o banco no horário de pico: processador, memória, disco e as consultas mais demoradas. Só depois pense em trocar a máquina.';
+    };
+    [quem, onde, quando].forEach(e => e.addEventListener('change', ver)); ver();
+  }
 }

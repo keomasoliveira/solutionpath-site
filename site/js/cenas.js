@@ -26,6 +26,9 @@ document.querySelectorAll('.jn').forEach(raiz => {
     estoque: () => { const b = q('.jn-tr b'), INI = ['10', '10', '7'], poe = ok => b.forEach((x, i) => { x.textContent = ok ? '7' : INI[i]; }); return { fixo: poe,
       a: t => { t.add(() => poe(false), 0); [0, 1].forEach(i => t.fromTo(b[i], { opacity: 0 }, { opacity: 1, duration: .2 }, .1 + i * .15)); ['10', '9', '8', '7'].forEach((v, k) => { t.add(() => { b[2].textContent = v; }, .2 + k * .55); pop(t, b[2], .2 + k * .55); }); treme(t, um('.jn-tr'), 2); t.to(b[2], { opacity: .25, duration: .07, yoyo: true, repeat: 7 }, 2.3); t.add(() => { b[2].textContent = '10'; }, 3.1); pop(t, b[2], 3.1); t.add(() => { b[2].textContent = '7'; }, 3.8); treme(t, um('.jn-tr'), 3.8); t.to({}, { duration: .5 }, 4.1); },
       b: t => { t.set(b, { opacity: 1 }, 0); pop(t, b, .02, .07); } }; },
+    lentidao: () => { const E = q('.jn-te em'), I = q('.jn-te i'), W = { a: [1, 1, 36, 2], b: [1, 1, 1, 1] }, T = 40, poe = ok => { const l = ok ? 'b' : 'a'; E.forEach(e => { e.textContent = e.dataset[l]; }); I.forEach((x, i) => { x.style.width = Math.max(3, W[l][i] / T * 100) + '%'; }); n.textContent = ok ? '4s' : numA; }, corre = (t, l, em, d) => { let s = 0; const o = { v: 0 }, tot = W[l].reduce((x, y) => x + y, 0); t.add(() => { n.textContent = '0s'; }, em); t.to(o, { v: tot, duration: d, ease: 'none', onUpdate: () => { n.textContent = Math.round(o.v) + 's'; } }, em); I.forEach((x, i) => { t.fromTo(x, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: W[l][i] / tot * d, ease: 'none' }, em + s / tot * d); s += W[l][i]; }); }; return { fixo: poe,
+      a: t => { t.set(I, { scaleX: 0, transformOrigin: '0% 50%' }, 0); corre(t, 'a', .1, 3.4); treme(t, um('.jn-te'), 2.2); treme(t, um('.jn-te'), 3); pop(t, n, 3.55); t.to({}, { duration: .7 }, 3.8); },
+      b: t => { corre(t, 'b', .05, .45); pop(t, n, .55); } }; },
     time: () => { const bl = um('.jn-bl'), vai = (t, c, em) => t.to(bl, { xPercent: c * 100, duration: .32, ease: 'power3.inOut' }, em); return { fixo: ok => { n.textContent = ok ? '1' : numA; leg.textContent = ok ? 'registro para todo mundo' : legA; },
       a: t => { n.textContent = '0'; t.set(bl, { xPercent: 0 }, 0); [1, 2, 0, 1, 2, 0].forEach((c, i) => { const em = .55 + i * .72; vai(t, c, em); t.add(() => { n.textContent = i + 1; }, em + .3); pop(t, n, em + .3); }); t.to({}, { duration: .7 }, 4.8); },
       b: t => { t.fromTo(um('.jn-ev'), { scaleX: .33, opacity: 0, transformOrigin: '50% 50%' }, { scaleX: 1, opacity: 1, duration: .34, ease: 'back.out(1.6)' }, .04); pop(t, n, .2); } }; },
@@ -44,10 +47,10 @@ document.querySelectorAll('.jn').forEach(raiz => {
     a: t => { d.forEach((x, i) => { t.set(x, { opacity: 0 }, 0).fromTo(x, { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: .2, ease: SAI, immediateRender: false }, .2 + i * .6).to(x, { opacity: .3, duration: .06, yoyo: true, repeat: 5 }, .5 + i * .6); }); t.to({}, { duration: 1 }, 3.4); },
     b: t => { t.set(d, { opacity: 1 }, 0).fromTo(d, { x: -22, opacity: 0 }, { x: 0, opacity: 1, duration: .26, ease: SAI, stagger: .09 }, .03); const k = q('.jn-tl i'); if (k.length) t.fromTo(k, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: .8, ease: 'power2.inOut' }, .3); } }; }
 
-  const viz = V[tipo](), alvos = '.jn-n b,.jn-ecg,.jn-ecg path,.jn-fi>div,.jn-tr,.jn-tr b,.jn-bl,.jn-ev,.jn-ar,.jn-ar li,.jn-um,.jn-li dd,.jn-tl i,.jn-ba>div,.jn-ba i,.jn-gr,.jn-cf b';
+  const viz = V[tipo](), alvos = '.jn-n b,.jn-te,.jn-te i,.jn-ecg,.jn-ecg path,.jn-fi>div,.jn-tr,.jn-tr b,.jn-bl,.jn-ev,.jn-ar,.jn-ar li,.jn-um,.jn-li dd,.jn-tl i,.jn-ba>div,.jn-ba i,.jn-gr,.jn-cf b';
   const roda = ok => {
     const L = JSON.parse(log.dataset[ok ? 'b' : 'a']); tl?.kill(); log.textContent = '';
-    if (viva) gsap.set(q(alvos), { clearProps: 'all' }); 
+    if (viva) gsap.set(q(alvos), { clearProps: 'transform,opacity,visibility,strokeDashoffset' }); 
     if (!viva) { viz.fixo(ok); L.forEach(linha); return; }
     if (!(ok && (tipo === 'erp' || tipo === 'rpa'))) viz.fixo(ok);
     tl = gsap.timeline({ repeat: ok ? 0 : -1, paused: !visivel }); viz[ok ? 'b' : 'a'](tl);
