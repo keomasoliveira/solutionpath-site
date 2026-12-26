@@ -15,4 +15,16 @@
     };
     f.addEventListener('input', conta); v.addEventListener('input', conta); conta();
   }
+  // guia do estoque: o lado da diferença mostra onde procurar
+  const sis = document.getElementById('est-sis'), pra = document.getElementById('est-pra'), dif = document.getElementById('est-saida');
+  if (sis) {
+    const ver = () => {
+      if (sis.value === '' || pra.value === '' || +sis.value < 0 || +pra.value < 0) { dif.textContent = 'Preencha os dois números.'; return; }
+      const d = +sis.value - +pra.value, n = Math.abs(d).toLocaleString('pt-BR');
+      dif.textContent = d > 0 ? `${d === 1 ? 'Falta' : 'Faltam'} ${n} na prateleira. Procure uma saída que ninguém registrou: venda sem baixa, perda, quebra ou furto. Ou uma entrada lançada a mais.`
+        : d < 0 ? `${d === -1 ? 'Sobra' : 'Sobram'} ${n} na prateleira. Procure uma entrada que ninguém registrou: devolução, troca ou transferência. Ou uma saída lançada a mais.`
+        : 'Bateu. Se outros produtos dão diferença, repita com eles.';
+    };
+    sis.addEventListener('input', ver); pra.addEventListener('input', ver); ver();
+  }
 }
