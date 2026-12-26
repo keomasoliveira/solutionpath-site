@@ -207,6 +207,14 @@ footer .fim a,footer .fim button{display:inline-flex;align-items:center;min-heig
 .juntar[data-ok="1"] .tm-g1{transform:translate(-37px)}.juntar[data-ok="1"] .tm-g2{transform:translate(-92px)}.juntar[data-ok="1"] .tm-g3{transform:translate(-141px)}
 @media(min-width:821px){.tm-cena{width:100%;max-width:calc((100vh - 230px)*1.185);max-width:calc((100svh - 230px)*1.185);justify-self:end}}
 @media(max-width:820px){.time{grid-template-columns:minmax(0,1fr)}.time svg.juntar{width:calc(100% + 2*var(--lado));max-width:none;margin-inline:calc(-1*var(--lado))}}
+.fio{position:relative;z-index:2;background:var(--azul);color:#fff;padding:clamp(56px,7vw,104px) var(--lado);scroll-margin-top:64px}
+.fio h2{font-size:clamp(34px,4.9vw,72px);margin-bottom:clamp(26px,3.4vw,48px)}
+.fio-l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:12px clamp(36px,6vw,100px);padding:clamp(20px,2.2vw,32px) 0;border-top:2px solid rgba(255,255,255,.38)}
+.fio h3{font-size:clamp(25px,2.5vw,38px)}.fio-l p{margin-top:8px;max-width:24em;font-size:clamp(17px,1.35vw,20px)}
+.fio ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 clamp(22px,2.4vw,38px);align-content:flex-start}
+.fio li a{display:flex;align-items:center;min-height:48px;font:800 clamp(18px,1.6vw,23px)/1.15 var(--t);letter-spacing:-.015em;text-decoration-thickness:2px;text-underline-offset:6px}
+.fio-p{display:flex;flex-wrap:wrap;gap:4px 40px;padding-top:20px;border-top:2px solid rgba(255,255,255,.38);font-weight:700;font-size:clamp(17px,1.35vw,20px)}.fio-p a{display:flex;align-items:center;min-height:48px;text-underline-offset:5px}
+@media(max-width:820px){.fio-l{grid-template-columns:minmax(0,1fr)}}
 
 /* páginas internas */
 .interna main{padding-top:64px}
@@ -371,3 +379,5 @@ i.ana{background:#fff;color:#0a1b45}i.caio{background:#0a1b45;color:#fff}i.bia{b
 @media(max-width:900px){.bagunca{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:380px){}
 @media(min-width:1700px){.com-foto:not(.texto-direita):not(.capa-sh) picture::after{background:linear-gradient(90deg,rgba(2,3,11,.9) 0,rgba(2,3,11,.8) 46%,rgba(2,3,11,0) 72%)}}
+
+.jeito>.linha{display:inline-block;margin-top:30px;padding:12px 0;font-weight:700;font-size:clamp(17px,1.35vw,20px)}
